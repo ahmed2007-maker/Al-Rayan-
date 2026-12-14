@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAYAN FLOORING & INTERIORS | الريان للباركيه والأرضيات</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand" onclick="scrollToTop()">
+            <svg viewBox="0 0 60 60" width="42" height="42">
+                <rect x="4" y="20" width="52" height="32" rx="4" fill="#947655" />
+                <path d="M4 28 H56 M4 36 H56 M4 44 H56" stroke="#F7F4EF" stroke-width="2" />
+                <path d="M18 20 V52 M38 20 V52" stroke="#F7F4EF" stroke-width="2" />
+                <path d="M30 6 L46 20 H14 Z" fill="#39332D" />
+                <circle cx="30" cy="13" r="3" fill="#F7F4EF" />
+            </svg>
+            <div class="brand-text">
+                <span class="brand-en">RAYAN</span>
+                <small>FLOORING & INTERIORS</small>
+            </div>
+        </div>
+        <div class="nav-links">
+            <span onclick="scrollToId('menu-section')">الكتالوج</span>
+            <span onclick="scrollToId('visualizer-section')">جرب في غرفتك</span>
+            <span onclick="scrollToId('matcher-section')">ساعدني أختار</span>
+            <span onclick="scrollToId('compare-section')">مقارنة الخامات</span>
+            <span onclick="scrollToId('branches')">فرع المعادي</span>
+            <span onclick="scrollToId('social-section')">تواصل</span>
+        </div>
+    </nav>
+
+    <div id="main-page">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>الريان للأرضيات والباركيه<br /><span>RAYAN FLOORING</span></h1>
+                <p>تشكيلة متنوعة من الباركيه تناسب جميع الاحتياجات — HDF، SPC، أرضيات خارجية، وتجليد حوائط WPC.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToId('menu-section')">تصفح الكتالوج ↓</button>
+                    <button class="btn-outline" onclick="callPhone()">📞 اتصل بينا</button>
+                    <button class="btn-outline" onclick="openWhatsApp()">💬 واتساب</button>
+                    <button class="btn-outline" onclick="shareSite()">🔗 شارك الموقع</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-bar">
+            <button onclick="scrollToId('menu-section')">🛒 الكتالوج</button>
+            <button onclick="scrollToId('visualizer-section')">🎨 جرب الشكل</button>
+            <button onclick="scrollToId('matcher-section')">🛠️ ساعدني أختار</button>
+            <button onclick="scrollToId('compare-section')">⚖️ مقارنة</button>
+            <button onclick="window.print()">🖨️ طباعة</button>
+            <button onclick="shareSite()">🔗 مشاركة</button>
+        </div>
+
+        <div class="section" id="menu-section">
+            <h2 class="section-title">كتالوج المنتجات</h2>
+            <p class="section-sub">ابحث بالكود أو التصنيف أو اللون، واضغط على أي صورة لتكبيرها.</p>
+            <div class="filter-bar">
+                <input type="text" id="search-code" placeholder="🔍 ابحث بالكود أو الاسم أو الخامة..." oninput="renderMenu()" />
+                <div class="tabs" id="category-tabs"></div>
+                <div class="color-filter" id="color-filter"></div>
+            </div>
+            <div class="grid-4" id="products-grid" style="margin-top:24px;"></div>
+        </div>
+
+        <div class="section" id="visualizer-section" style="background:#fff;">
+            <h2 class="section-title">🎨 جرب الباركيه في غرفتك</h2>
+            <p class="section-sub">اختر كود الباركيه وشوف شكله متطبق على أرضية غرفة (محاكاة تقريبية).</p>
+            <div class="visualizer">
+                <div class="visualizer-preview">
+                    <img id="room-preview" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900" alt="Room" />
+                    <div class="floor-overlay" id="floor-overlay"></div>
+                </div>
+                <div class="visualizer-controls">
+                    <label>اختر منتج:</label>
+                    <select id="visualizer-select" onchange="updateVisualizer()"></select>
+                    <p class="note">💡 للمشاهدة الحقيقية زورنا في فرع المعادي.</p>
+                    <button class="btn-primary" onclick="inquireVisualizer()">استفسر عن الاختيار ده 💬</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="matcher-section">
+            <h2 class="section-title">🛠️ ساعدني أختار النوع المناسب</h2>
+            <p class="section-sub">جاوب على سؤالين ونرشحلك أنسب نوع وأكواد.</p>
+            <div class="matcher">
+                <div class="matcher-step">
+                    <label>1) المكان اللي هتركب فيه؟</label>
+                    <select id="m-place">
+                        <option value="room">غرفة نوم / معيشة / صالة</option>
+                        <option value="kitchen">مطبخ أو حمام</option>
+                        <option value="outdoor">حديقة أو مدخل خارجي</option>
+                        <option value="office">مكتب أو محل</option>
+                        <option value="wall">حوائط وديكور جداري</option>
+                    </select>
+                </div>
+                <div class="matcher-step">
+                    <label>2) المظهر المفضل؟</label>
+                    <select id="m-look">
+                        <option value="natural">خشب طبيعي دافئ</option>
+                        <option value="modern">رمادي / مودرن</option>
+                        <option value="pattern">شيفرون أو أشكال مميزة</option>
+                        <option value="light">ألوان فاتحة</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="runMatcher()">رشحلي الآن</button>
+                <div id="matcher-result" class="matcher-result" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div class="section" id="about-section" style="background:#fff;">
+            <h2 class="section-title">دليلك لأنواع الأرضيات</h2>
+            <div class="info-grid">
+                <div class="info-card"><h3>HDF (باركيه عالي الكثافة)</h3><p>ألواح 8 مم كلاس 32، مقاومة للخدش. أكواد: 2025، 1113، 108، 103، 335، 225، 223، 215.</p></div>
+                <div class="info-card"><h3>SPC (أرضيات صلبة)</h3><p>مقاوم للماء 100%، مناسب للمطابخ والحمامات. كود 601 وغيرها.</p></div>
+                <div class="info-card"><h3>أرضيات خارجية</h3><p>بلاط خارجي للحدائق والمداخل والمسابح، مقاوم للشمس والمطر.</p></div>
+                <div class="info-card"><h3>تجليد حوائط WPC</h3><p>ألواح WPC بأبعاد 160×290×20 مم وألوان متعددة (027، 015، 013، 018، 4030).</p></div>
+            </div>
+        </div>
+
+        <div class="section" id="compare-section">
+            <h2 class="section-title">مقارنة الخامات والاستخدامات</h2>
+            <div class="table-wrap">
+                <table class="compare-table">
+                    <thead>
+                        <tr><th>النوع</th><th>السماكة</th><th>مقاومة الماء</th><th>مقاومة الخدش</th><th>الأنسب لمين؟</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>HDF</b></td><td>8 مم (Class 32)</td><td>جيدة</td><td>عالية جداً</td><td>غرف النوم والمعيشة والمكاتب</td></tr>
+                        <tr><td><b>SPC</b></td><td>4 - 6 مم</td><td>100% مقاوم للماء</td><td>عالية</td><td>المطابخ والحمامات والأماكن الرطبة</td></tr>
+                        <tr><td><b>أرضيات خارجية</b></td><td>حسب النوع</td><td>مقاومة للعوامل الجوية</td><td>عالية</td><td>الحدائق والمداخل وحول المسابح</td></tr>
+                        <tr><td><b>تجليد حوائط WPC</b></td><td>160×290×20 مم</td><td>جيدة</td><td>جيدة</td><td>ديكور الحوائط والصالونات والمكاتب</td></tr>
+                        <tr><td><b>وزرات Skirting</b></td><td>8×10 سم</td><td>حسب الخامة</td><td>عالية</td><td>تشطيب الحوائط حول الأرضية</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section" style="background:#fff;">
+            <h2 class="section-title">ليه تختار RAYAN؟</h2>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">🛡️</div><h3>ضمان حتى 10 سنوات</h3><p>كل الأنواع بضمان حقيقي ضد عيوب الصناعة.</p></div>
+                <div class="feature-card"><div class="feature-icon">🚚</div><h3>توريد وتركيب سريع</h3><p>فريق متخصص يخلص التركيب في وقت قياسي.</p></div>
+                <div class="feature-card"><div class="feature-icon">🌍</div><h3>خامات مستوردة</h3><p>خامات أصلية من تركيا وسويسرا والصين بأعلى جودة.</p></div>
+                <div class="feature-card"><div class="feature-icon">🎨</div><h3>تشكيلة واسعة</h3><p>أكواد وألوان وتصاميم تناسب كل الأذواق.</p></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">خطوات الشغل معانا</h2>
+            <div class="steps-grid">
+                <div class="step-card"><div class="step-number">1</div><h3>معاينة وقياس</h3><p>بنجيلك المكان ناخد المقاسات بدقة.</p></div>
+                <div class="step-card"><div class="step-number">2</div><h3>اختيار الكود</h3><p>تشوف العينات وتختار الأنسب ليك.</p></div>
+                <div class="step-card"><div class="step-number">3</div><h3>التركيب</h3><p>فريقنا يركب بدقة ونظافة تامة.</p></div>
+                <div class="step-card"><div class="step-number">4</div><h3>التسليم والضمان</h3><p>نسلمك المكان جاهز مع شهادة الضمان.</p></div>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="contact-box">
+                <h3>عايز استفسار أو عرض سعر؟</h3>
+                <p>كلمنا على التليفون أو واتساب وهنرد عليك فوراً.</p>
+                <p style="margin-top:10px;"><b>📞 التليفون:</b> <span dir="ltr">01201210976</span></p>
+                <p><b>💬 واتساب:</b> <span dir="ltr">01201210976</span></p>
+                <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                    <button class="btn-primary" onclick="callPhone()">اتصل بينا</button>
+                    <button class="btn-primary" onclick="openWhatsApp()">واتساب</button>
+                </div>
+            </div>
+            <div class="contact-box alt">
+                <h3>عايز تزورنا؟</h3>
+                <p>تشرفنا في فرعنا بالمعادي لمشاهدة العينات على الطبيعة.</p>
+                <p style="margin-top:10px;"><b>📍 العنوان:</b> المعادي – بجوار مترو المعادي – القاهرة</p>
+                <p><b>🕒 مواعيد العمل:</b> يومياً من 10 صباحاً حتى 10 مساءً</p>
+                <button class="btn-primary" style="margin-top:14px;" onclick="openMetroLocation()">افتح اللوكيشن 🗺️</button>
+            </div>
+        </div>
+
+        <div class="section" id="branches" style="background:#fff;">
+            <h2 class="section-title">فروعنا</h2>
+            <div class="branch-grid">
+                <div class="branch-card">
+                    <h3>فرع المعادي – القاهرة</h3>
+                    <p>📍 محطة مترو المعادي – المعادي، القاهرة</p>
+                    <p>🕒 يومياً من 10 صباحاً حتى 10 مساءً</p>
+                    <div class="map-box" onclick="openMetroLocation()">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800" alt="مترو المعادي" />
+                        <div class="map-overlay">📍 اضغط لفتح اللوكيشن على خرائط جوجل (مترو المعادي)</div>
+                    </div>
+                    <button class="btn-primary" style="margin-top:14px;width:100%;" onclick="openMetroLocation()">افتح اللوكيشن على خرائط جوجل 🗺️</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="social-section">
+            <h2 class="section-title">تابعنا وتواصل معانا</h2>
+            <div class="social-grid">
+                <a class="social-card" href="https://www.facebook.com/rayanahmed.bedalaziz?mibextid=ZbWKwL" target="_blank">
+                    <div class="social-icon fb">f</div><h3>فيسبوك</h3><p>صفحتنا الرسمية</p>
+                </a>
+                <a class="social-card" href="https://wa.me/201201210976" target="_blank">
+                    <div class="social-icon wa">💬</div><h3>واتساب</h3><p dir="ltr">01201210976</p>
+                </a>
+                <a class="social-card" href="tel:01201210976">
+                    <div class="social-icon ph">📞</div><h3>اتصال مباشر</h3><p dir="ltr">01201210976</p>
+                </a>
+                <div class="social-card" onclick="openMetroLocation()">
+                    <div class="social-icon loc">📍</div><h3>العنوان</h3><p>المعادي - مترو المعادي - القاهرة</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="faq-section" style="background:#fff;">
+            <h2 class="section-title">أسئلة شائعة</h2>
+            <div class="faq-list" id="faq-list"></div>
+        </div>
+    </div>
+
+    <footer>© <span id="year"></span> RAYAN FLOORING & INTERIORS — المعادي، القاهرة — جميع الحقوق محفوظة.</footer>
+
+    <div class="side-buttons">
+        <button class="side-btn top" onclick="scrollToTop()" title="أعلى الصفحة">↑</button>
+        <button class="side-btn call" onclick="callPhone()" title="اتصال">📞</button>
+        <button class="side-btn wa" onclick="openWhatsApp()" title="واتساب">💬</button>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lb-close" onclick="closeLightbox(event)">×</button>
+        <button class="lb-prev" onclick="prevImage(event)">‹</button>
+        <button class="lb-next" onclick="nextImage(event)">›</button>
+        <div class="lb-content" onclick="event.stopPropagation()">
+            <img id="lb-img" src="" alt="" />
+            <div class="lb-info">
+                <h3 id="lb-title"></h3>
+                <p id="lb-desc"></p>
+                <div class="lb-actions">
+                    <button class="btn-primary" onclick="inquiryCurrent()">استفسر 💬</button>
+                    <button class="btn-outline-dark" onclick="toggleCompareCurrent()">أضف للمقارنة ⚖️</button>
+                    <button class="btn-outline-dark" onclick="copyCurrentCode()">نسخ الكود 📋</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="compare-bar" id="compare-bar" style="display:none;">
+        <span id="compare-count">0</span> منتجات في المقارنة
+        <button onclick="openCompareModal()">عرض المقارنة</button>
+        <button onclick="clearCompare()">مسح</button>
+    </div>
+
+    <div class="modal" id="compare-modal" onclick="closeCompareModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCompareModal(event)">×</button>
+            <h3>مقارنة المنتجات</h3>
+            <div id="compare-table-wrap"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="fav-modal" onclick="closeFavModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeFavModal(event)">×</button>
+            <h3>المفضلة ⭐</h3>
+            <div id="fav-list"></div>
+        </div>
+    </div>
+
+    <button class="fav-btn" onclick="openFavModal()" title="المفضلة">⭐ <span id="fav-count">0</span></button>
+
+    <script src="app.js"></script>
+</body>
+</html>
